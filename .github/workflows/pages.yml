@@ -21,7 +21,7 @@ jobs:
       - name: Extract site from zip
         run: |
           mkdir -p site extracted
-          unzip -o ai-code-guard.zip -d extracted
+          unzip -o mergeguard-ai.zip -d extracted
           if [ -f extracted/index.html ]; then
             cp -a extracted/. site/
           else
