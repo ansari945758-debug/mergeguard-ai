@@ -120,3 +120,28 @@ Found a false positive or a pattern MergeGuard should catch? Open an issue in th
 ---
 
 *MergeGuard AI — scan before you merge.*
+
+
+## Module 3 — Agent Guard (`agent_guard.py`)
+
+Audits AI-agent configuration before it ships: MCP server configs, agent instruction files (`CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `GEMINI.md`), and agent workflows. It flags prompt-injection instructions, dangerous shell commands (`curl | sh`, `rm -rf /`, force-push, `chmod 777`), over-broad tool permissions, auto-approve / sandbox-off settings, unpinned MCP packages, plain-HTTP or unknown MCP endpoints, secrets in config, and missing guardrails. Zero dependencies, 100% local.
+
+```bash
+python3 agent_guard.py .                 # scan current folder
+python3 agent_guard.py ./my-project --json
+python3 agent_guard.py . --fail-on high  # CI gate: exit 1 on high+
+```
+
+Exit code is `1` when a finding at or above `--fail-on` (default: `critical`) is present, `0` otherwise — drop it straight into CI.
+
+## Module 4 — Compliance Audit (`compliance_audit.py`)
+
+Maps scanner findings to compliance controls — OWASP Top 10:2025, SOC 2 CC6/CC7, and CWE — and produces an evidence-ready report with a compliance score, per-framework control status, remediation guidance, and a prioritized fix plan. Accepts scanner JSON (`--input`), a built-in demo dataset (`--demo`), or a direct scan (`--scan`, which runs `agent_guard.py` when available). Zero dependencies, 100% local.
+
+```bash
+python3 compliance_audit.py --demo
+python3 compliance_audit.py --input scan.json --format markdown
+python3 compliance_audit.py --scan . --format json
+```
+
+Formats: `text` (default), `json`, `markdown`. Exit code is `1` when critical/high findings are present, `0` otherwise.
