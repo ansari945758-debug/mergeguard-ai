@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -24,7 +26,8 @@ jobs:
       - name: Smoke test compliance_audit
         run: |
           python3 compliance_audit.py --help
-          python3 compliance_audit.py --demo --format json > compliance.json || test $? -eq 1
+          python3 compliance_audit.py . --json > compliance.json || test $? -eq 1
           python3 -m json.tool compliance.json > /dev/null
-          python3 compliance_audit.py --scan . --format markdown > compliance.md || test $? -eq 1
+          python3 compliance_audit.py . --md compliance.md --csv compliance.csv || test $? -eq 1
           test -s compliance.md
+          test -s compliance.csv
