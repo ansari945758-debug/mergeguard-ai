@@ -1,0 +1,39 @@
+name: Build zip modules 1-4
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - agent_guard.py
+      - compliance_audit.py
+      - README.md
+      - lead-form.html
+      - build_zip.py
+      - .github/workflows/build-zip.yml
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild zip with modules 1-4 and lead form
+        run: python3 build_zip.py
+      - name: Verify zip contents
+        run: |
+          python3 -m zipfile -l mergeguard-ai.zip
+          unzip -p mergeguard-ai.zip index.html | grep -q 'n8n.umirai.ai/webhook/mergeguard-lead' || unzip -p mergeguard-ai.zip '*/index.html' | grep -q 'n8n.umirai.ai/webhook/mergeguard-lead'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mergeguard-ai-modules1-4
+          path: mergeguard-ai-modules1-4.zip
+      - name: Commit rebuilt zip
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add mergeguard-ai.zip
+          git diff --cached --quiet || git commit -m 'Rebuild zip: modules 1-4 + email lead form'
+          git push
