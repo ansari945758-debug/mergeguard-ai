@@ -108,12 +108,14 @@ Upload the SARIF file to GitHub code scanning to see findings inline on the pull
 ### Free basic vs Paid v2
 
 - **Free basic ($0 forever):** Browser scan, local CLI, GitHub Action, and SARIF reports — start catching security flaws in AI-generated code before merge at no cost.
-- **Paid v2 ($9.99 one-time):** The full 4-module bundle — (1) core scanner (MG001-MG005), (2) HTML/SARIF/JSON reports, (3) agent_guard.py, and (4) compliance_audit.py, plus the website email lead form.
+- **Paid v2 ($29 one-time):** The full 4-module bundle — (1) core scanner (MG001-MG005), (2) HTML/SARIF/JSON reports, (3) agent_guard.py, and (4) compliance_audit.py, plus the website email lead form.
 
-**Buy Paid v2 — choose either store:**
+**Buy Paid v2 — choose any store:**
 
-- [Buy on Gumroad — $9.99](https://ansariverse6.gumroad.com/l/mergeguard-ai)
-- [Buy on Ballwool — $9.99](https://ballwool.com/products/571205/mergeguard-ai-ai-code-security-scanner-for-python)
+- [Buy on Gumroad — $29](https://ansariverse6.gumroad.com/l/mergeguard-ai)
+- [Buy on Ballwool — $29](https://ballwool.com/products/571205/mergeguard-ai-ai-code-security-scanner-for-python
+   - [Buy on Payhip - $29](https://payhip.com/b/nGPY4)
+  
 
 ## FAQ
 
