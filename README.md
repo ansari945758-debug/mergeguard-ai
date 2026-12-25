@@ -136,12 +136,13 @@ Exit code is `1` when a finding at or above `--fail-on` (default: `critical`) is
 
 ## Module 4 — Compliance Audit (`compliance_audit.py`)
 
-Maps scanner findings to compliance controls — OWASP Top 10:2025, SOC 2 CC6/CC7, and CWE — and produces an evidence-ready report with a compliance score, per-framework control status, remediation guidance, and a prioritized fix plan. Accepts scanner JSON (`--input`), a built-in demo dataset (`--demo`), or a direct scan (`--scan`, which runs `agent_guard.py` when available). Zero dependencies, 100% local.
+Builds an auditor-ready evidence pack from a repo's git history — no SaaS, no upload. It produces an AI-change audit trail (AI-generated vs human commits, AI-touch ratio, review coverage, direct-to-main and unreviewed merges, force-push/rewrite signals, secrets committed in history, risky churn) plus a repository-control matrix (SECURITY.md, CODEOWNERS, CI workflows, dependency manifests, lockfiles, LICENSE) mapped to SOC 2 CC6/CC7/CC8, ISO 27001:2022 Annex A, and NIST SSDF. Zero dependencies, 100% local; reads git history only.
 
 ```bash
-python3 compliance_audit.py --demo
-python3 compliance_audit.py --input scan.json --format markdown
-python3 compliance_audit.py --scan . --format json
+python3 compliance_audit.py .                       # text report
+python3 compliance_audit.py . --json                # machine-readable
+python3 compliance_audit.py . --md audit.md --csv audit.csv
+python3 compliance_audit.py . --days 90 --max-commits 1000 --fail-on high
 ```
 
-Formats: `text` (default), `json`, `markdown`. Exit code is `1` when critical/high findings are present, `0` otherwise.
+Exit code is `1` when a finding at or above `--fail-on` (default: `high`) is present, `0` otherwise.
