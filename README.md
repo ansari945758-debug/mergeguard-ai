@@ -113,7 +113,7 @@ Upload the SARIF file to GitHub code scanning to see findings inline on the pull
 **Buy Paid v2 — choose any store:**
 
 - [Buy on Gumroad — $29](https://ansariverse6.gumroad.com/l/mergeguard-ai)
-- [Buy on Ballwool — $29](https://ballwool.com/products/571205/mergeguard-ai-ai-code-security-scanner-for-python
+- [Buy on Ballwool — $29](https://ballwool.com/products/571205/mergeguard-ai-ai-code-security-scanner-for-python)
    - [Buy on Payhip - $29](https://payhip.com/b/nGPY4)
   
 
