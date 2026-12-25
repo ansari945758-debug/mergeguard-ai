@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile modules 3-4
+        run: python3 -m py_compile agent_guard.py compliance_audit.py
+      - name: Smoke test agent_guard
+        run: |
+          python3 agent_guard.py --help
+          python3 agent_guard.py . --json --fail-on critical > agent_guard.json || test $? -eq 1
+          python3 -m json.tool agent_guard.json > /dev/null
+      - name: Smoke test compliance_audit
+        run: |
+          python3 compliance_audit.py --help
+          python3 compliance_audit.py --demo --format json > compliance.json || test $? -eq 1
+          python3 -m json.tool compliance.json > /dev/null
+          python3 compliance_audit.py --scan . --format markdown > compliance.md || test $? -eq 1
+          test -s compliance.md
