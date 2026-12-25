@@ -1,0 +1,18 @@
+<!-- mergeguard-lead-form -->
+<section id="lead" style="max-width:640px;margin:48px auto;padding:28px;border:1px solid #d0d7de;border-radius:16px;font-family:system-ui,sans-serif">
+<h2>Get your free AI-code security scan</h2>
+<p>Leave your work email and we will reply with next steps. No spam.</p>
+<form id="mergeguard-lead-form">
+<label>Name<br><input name="name" required autocomplete="name" style="width:100%;padding:10px;margin:6px 0 14px"></label>
+<label>Work email<br><input name="email" type="email" required autocomplete="email" style="width:100%;padding:10px;margin:6px 0 14px"></label>
+<label>Company / repo (optional)<br><input name="company" autocomplete="organization" style="width:100%;padding:10px;margin:6px 0 14px"></label>
+<label>What do you want scanned?<br><textarea name="message" rows="3" style="width:100%;padding:10px;margin:6px 0 14px"></textarea></label>
+<input name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+<button type="submit" style="padding:12px 22px;border:0;border-radius:10px;background:#111;color:#fff;cursor:pointer">Request free scan</button>
+<p id="mergeguard-lead-status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<script>
+document.getElementById('mergeguard-lead-form').addEventListener('submit',async function(e){e.preventDefault();var f=e.target,s=document.getElementById('mergeguard-lead-status');if(f.website.value)return;var d={name:f.name.value.trim(),email:f.email.value.trim(),company:f.company.value.trim(),message:f.message.value.trim(),source:'mergeguard-website',notify:'roomrewrite@gmail.com',page:location.href,submitted_at:new Date().toISOString()};s.textContent='Sending...';try{var r=await fetch('https://n8n.umirai.ai/webhook/mergeguard-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw new Error(r.status);s.textContent='Thanks - your request was received. We will reply by email.';f.reset();}catch(err){s.textContent='Could not send just now. Please email roomrewrite@gmail.com directly.';}});
+</script>
+<!-- /mergeguard-lead-form -->
