@@ -1,4 +1,4 @@
-"""Rebuild mergeguard-ai.zip with modules 1-4 + lead form. Idempotent."""
+"""Rebuild mergeguard-ai.zip with scanner + modules 1-4 + lead form. Idempotent."""
 import pathlib, re, shutil, sys, zipfile
 root = pathlib.Path('.')
 src = root / 'mergeguard-ai.zip'
@@ -17,7 +17,9 @@ if not indexes:
     sys.exit('index.html not found in zip')
 site = indexes[0].parent
 print('site dir:', site)
-for f in ['agent_guard.py', 'compliance_audit.py', 'README.md', 'lead-form.html']:
+FILES = ['scanner.py', 'scan.py', 'test_examples.py',
+         'agent_guard.py', 'compliance_audit.py', 'README.md', 'lead-form.html']
+for f in FILES:
     shutil.copy(root / f, site / f)
     if site != pkg:
         shutil.copy(root / f, pkg / f)
@@ -32,13 +34,11 @@ else:
     html = html + form
 html_path.write_text(html)
 assert 'n8n.umirai.ai/webhook/mergeguard-lead' in html_path.read_text()
-for f in ['agent_guard.py', 'compliance_audit.py']:
+for f in ['scanner.py', 'scan.py', 'test_examples.py', 'agent_guard.py', 'compliance_audit.py']:
     compile((site / f).read_text(), f, 'exec')
-out = root / 'mergeguard-ai-new.zip'
+out = root / 'mergeguard-ai.zip'
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     for p in sorted(pkg.rglob('*')):
-        if p.is_file() and '__pycache__' not in p.parts:
+        if p.is_file():
             z.write(p, p.relative_to(pkg))
-shutil.move(out, src)
-shutil.copy(src, root / 'mergeguard-ai-modules1-4.zip')
-print('rebuilt', src, src.stat().st_size, 'bytes')
+print('rebuilt', out, out.stat().st_size, 'bytes')
