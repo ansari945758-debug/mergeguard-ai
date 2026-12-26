@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths:
+      - scanner.py
+      - scan.py
+      - test_examples.py
       - agent_guard.py
       - compliance_audit.py
       - README.md
@@ -20,12 +23,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Rebuild zip with modules 1-4 and lead form
+      - name: Rebuild zip with scanner, modules 1-4 and lead form
         run: python3 build_zip.py
       - name: Verify zip contents
         run: |
           python3 -m zipfile -l mergeguard-ai.zip
-          unzip -p mergeguard-ai.zip index.html | grep -q 'n8n.umirai.ai/webhook/mergeguard-lead' || unzip -p mergeguard-ai.zip '*/index.html' | grep -q 'n8n.umirai.ai/webhook/mergeguard-lead'
+          unzip -p mergeguard-ai.zip scanner.py | grep -q 'MG001'
+          unzip -p mergeguard-ai.zip scan.py | grep -q 'scanner'
+          unzip -p mergeguard-ai.zip test_examples.py | grep -q 'MG001'
+          unzip -p mergeguard-ai.zip index.html | grep -q 'n8n.umirai.ai/webhook/mergeguard-lead'
+          cp mergeguard-ai.zip mergeguard-ai-modules1-4.zip
       - uses: actions/upload-artifact@v4
         with:
           name: mergeguard-ai-modules1-4
@@ -35,5 +42,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add mergeguard-ai.zip
-          git diff --cached --quiet || git commit -m 'Rebuild zip: modules 1-4 + email lead form'
+          git diff --cached --quiet || git commit -m 'Rebuild zip with scanner and modules 1-4'
           git push
