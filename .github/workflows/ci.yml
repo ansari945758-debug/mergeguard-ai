@@ -31,3 +31,10 @@ jobs:
           python3 compliance_audit.py . --md compliance.md --csv compliance.csv || test $? -eq 1
           test -s compliance.md
           test -s compliance.csv
+
+      - name: Hard-coded key test (MG001)
+        run: |
+          python3 -m py_compile scanner.py scan.py test_examples.py
+          python3 test_examples.py
+          python3 -c "open('/tmp/fake.py','w').write('api_key = \"sk-' + 'A'*32 + '\"\n')"
+          python3 scan.py /tmp/fake.py; test $? -eq 1
