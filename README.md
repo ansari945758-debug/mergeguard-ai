@@ -159,3 +159,8 @@ python3 compliance_audit.py . --days 90 --max-commits 1000 --fail-on high
 
 Exit code is `1` when a finding at or above `--fail-on` (default: `high`) is present, `0` otherwise.
 Support: ai10xbusiness@gmail.com
+
+
+## Get Full Version
+
+[![Get Full Version](https://img.shields.io/badge/Get%20Full%20Version-Ballwool-brightgreen?style=for-the-badge)](https://ballwool.com/products/571205?1p=1PAFB0C9)
