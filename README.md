@@ -103,7 +103,7 @@ Upload the SARIF file to GitHub code scanning to see findings inline on the pull
 | --- | --- | --- |
 | Free scanner | $0 forever | Browser scan, local CLI, GitHub Action, SARIF |
 | Private repo audit | $49 one-time | Full private-repo review with prioritized fixes |
-| Team pilot | $29 / committer / month | Team rollout, CI gating, support |
+| Paid v2 bundle | $29 one-time | Team rollout, CI gating, support |
 
 ### Free basic vs Paid v2
 
@@ -158,3 +158,4 @@ python3 compliance_audit.py . --days 90 --max-commits 1000 --fail-on high
 ```
 
 Exit code is `1` when a finding at or above `--fail-on` (default: `high`) is present, `0` otherwise.
+Support: ai10xbusiness@gmail.com
