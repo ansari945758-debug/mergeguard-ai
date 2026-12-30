@@ -64,7 +64,7 @@ for old, new in [
     ('Scanner + 20 checks', 'Full MergeGuard AI tool access for 1 month.'),
     ('Private report + fix guidance', 'Full MergeGuard AI tool access for 3 months.'),
     ('Scanner + all modules + priority', 'Full MergeGuard AI tool access for 6 months.'),
-    ('Full tool for your team', 'Full MergeGuard AI tool access for 12 months.')]:
+    ('Full tool for your team', 'Full MergeGuard AI tool access for 12 months.'), ('Free scanner download, no card required', 'Full MergeGuard AI tool access for 1 month.'), ('Unlimited scans, all rules, email support', 'Full MergeGuard AI tool access for 3 months.'), ('Everything in Pro, team dashboard, priority support', 'Full MergeGuard AI tool access for 6 months.'), ('Everything in Team, audit reports, onboarding', 'Full MergeGuard AI tool access for 12 months.')]:
     html = html.replace(old, new)
 html = html.replace(BALLWOOL, GUMROAD)
 html = re.sub(r'<a\b[^>]*href=["\']#try["\'][^>]*>\s*Run free scan\s*</a>',
@@ -73,15 +73,15 @@ html = html.replace('Get full version', 'Subscribe on Gumroad')
 note = ('<p style="text-align:center;margin:24px auto">Same MergeGuard AI tool, choose duration on Gumroad: '
         '<a href="' + GUMROAD + '">1 month $5, 3 months $12, 6 months $21, 12 months $36</a>. '
         'Prefer one-time? <a href="' + BALLWOOL + '">Ballwool $29 one-time</a>.</p>')
-html = re.sub(r'<p style="text-align:center;margin:24px auto">Subscription plans via Gumroad:.*?</p>', note, html, flags=re.S)
+html = re.sub(r'<p[^>]*>Same MergeGuard AI tool, choose duration.*?</p>', '', html, flags=re.S); html = re.sub(r'<p[^>]*>Subscription plans via Gumroad:.*?</p>', note, html, flags=re.S)
 if 'Same MergeGuard AI tool, choose duration' not in html:
     try_m = re.search(r'<section\b[^>]*id=["\']try["\'][^>]*>', html, re.I)
     html = html[:try_m.start()] + note + html[try_m.start():]
 html = re.sub(r'<a\b[^>]*href=["\'][^"\']*order\.html[^"\']*["\'][^>]*>.*?</a>',
               '<a href="' + GUMROAD + '">Subscribe from $5 on Gumroad</a>', html, flags=re.S | re.I)
 html = html.replace('Subscribe $5/month on Gumroad', 'Subscribe from $5 on Gumroad')
-html = html.replace('$49', '$5').replace('$99', '$36').replace('Order audit', 'Subscribe')
-html_path.write_text(html)
+html = html.replace('Subscribe $5/month','Subscribe 1 month $5').replace('Subscribe $12/month','Subscribe 3 months $12').replace('Subscribe $21/month','Subscribe 6 months $21').replace('Subscribe $36/month','Subscribe 12 months $36').replace('$5/month','$5').replace('$12/month','$12').replace('$21/month','$21').replace('$36/month','$36'); html = html.replace('$49','$5').replace('$99', '$36').replace('Order audit', 'Subscribe')
+html = html.replace('$49','$5').replace('$99','$12'); html_path.write_text(html)
 final = html_path.read_text()
 assert 'n8n.umirai.ai/webhook/mergeguard-lead' in final
 assert 'id="gateUnlock" hidden' in final
