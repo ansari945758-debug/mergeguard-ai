@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MergeGuard AI — Catch security flaws in AI-generated code before merge</title>
+<meta name="description" content="Free scanner + GitHub Action that flags secrets, SQL injection, XSS and OWASP flaws in AI-generated pull requests, with fix guidance for every finding. Private audit $49 in 48 hours.">
+<link rel="canonical" href="https://ansari945758-debug.github.io/mergeguard-ai/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MergeGuard AI">
+<meta property="og:title" content="MergeGuard AI — Catch security flaws in AI-generated code before merge">
+<meta property="og:description" content="Free OWASP scanner for Copilot/Cursor code + $49 private audit report in 48 hours.">
+<meta property="og:url" content="https://ansari945758-debug.github.io/mergeguard-ai/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"MergeGuard AI","applicationCategory":"SecurityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I check AI-generated code for security flaws?","acceptedAnswer":{"@type":"Answer","text":"Run the free MergeGuard AI scanner locally: python3 scanner.py ./src — it flags secrets, SQL injection, XSS and 9 more OWASP issues with fixes and a 0-100 Health Score."}},{"@type":"Question","name":"How much is a private AI code audit?","acceptedAnswer":{"@type":"Answer","text":"$49 for a human-reviewed audit report in 48 hours, $99 for the Fix Pack with re-scan. Paid via Payoneer."}}]}]}</script>
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#070812;color:#eef0ff} .w{max-width:1080px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;padding:18px 0}.logo{font-weight:900;font-size:22px}.logo span{color:#8b5cf6}
+.hero{padding:64px 0;text-align:center}h1{font-size:clamp(36px,6vw,64px);line-height:1.05;margin:12px 0}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8b5cf6,#22d3ee);-webkit-background-clip:text;color:transparent}
+p{color:#b9bdd6;font-size:18px}.btn{display:inline-block;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;padding:14px 26px;border-radius:12px;text-decoration:none;font-weight:800;margin:8px}
+.btn.ghost{background:#15172e;border:1px solid #2b2e52}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:36px 0}
+.card{background:#10122a;border:1px solid #23264d;border-radius:18px;padding:22px}code{background:#0b0d20;padding:2px 7px;border-radius:6px;color:#7dd3fc}
+pre{background:#0b0d20;border:1px solid #23264d;border-radius:14px;padding:18px;overflow:auto;text-align:left;color:#c4b5fd}
+.price{font-size:40px;font-weight:900}footer{color:#8a8fb3;padding:36px 0;text-align:center}:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}header{flex-wrap:wrap;gap:12px}nav{flex-wrap:wrap}</style></head>
+<body><div class="w"><header><div class="logo">🛡 MergeGuard <span>AI</span></div><nav aria-label="Main" aria-label="Main"><a href="#try" style="color:#b9bdd6;text-decoration:none;font-weight:700">Free scanner</a> · <a href="#action" style="color:#b9bdd6;text-decoration:none;font-weight:700">GitHub Action</a> · <a href="order.html" style="color:#b9bdd6;text-decoration:none;font-weight:700">Pricing</a> · <a href="account.html" style="color:#7dd3fc;text-decoration:none;font-weight:800">Login / Account</a></nav></header>
+<section class="hero"><div>⚡ For teams shipping with Copilot, Cursor &amp; coding agents</div>
+<h1>AI writes code fast.<br><em>We catch the flaws before merge.</em></h1>
+<p>Secrets, SQL injection, XSS, weak crypto and OWASP issues in AI-generated pull requests — flagged in your CI, with a clear fix for every finding. Free demo with email gate.</p>
+<a class="btn" href="#try">Scan my code free</a><a class="btn ghost" href="#action">Add GitHub Action</a>
+<pre>$ python3 scanner.py ./src
+🛡 MergeGuard AI — Score 21/100 (example) (Grade F)
+[Critical] Hardcoded secret  app.py:2
+  Fix: Move to environment variable, rotate it.
+[High] SQL injection  app.py:6
+  Fix: Use parameterized queries.</pre></section>
+<section class="grid">
+<div class="card"><h3>🔍 12 OWASP checks</h3><p>Secrets, AWS keys, SQLi, XSS, eval, shell injection, TLS-off, weak crypto, CORS and more.</p></div>
+<div class="card"><h3>💬 Fix, not just flag</h3><p>Every finding ships with clear remediation guidance — so developers fix in minutes, not days.</p></div>
+<div class="card"><h3>📊 Health Score</h3><p>0–100 score and A–F grade for every scan, so risk is easy to compare.</p></div>
+<div class="card"><h3>📦 Supply-chain check</h3><p>Unpinned deps, missing lockfiles, risky GitHub Actions and Dockerfiles — free scanner, included in the $49 audit.</p><p><a href="supply.html" style="color:#7dd3fc;font-weight:800">Check your supply chain →</a></p></div>
+<div class="card"><h3>🔒 Private by design</h3><p>Scanner runs locally / in your CI. Your code never leaves your infrastructure.</p></div>
+</section>
+<section id="action" class="card"><h2>Add to GitHub in 2 minutes</h2><pre>name: MergeGuard AI
+on: [pull_request]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -sO https://ansari945758-debug.github.io/mergeguard-ai/scanner.py
+      - run: python3 scanner.py . --json</pre></section>
+<section class="grid">
+<div class="card"><h3>Free</h3><div class="price">$0</div><p>CLI scanner, GitHub Action, 12 rules, JSON report.</p></div>
+<div class="card"><h3>Private Audit</h3><div class="price">$49</div><p>Human-reviewed report, prioritized fixes, Health Score, 48-hour delivery.</p><a class="btn" href="order.html">Order audit</a></div>
+<div class="card"><h3>Fix Pack</h3><div class="price">$99</div><p>Audit + step-by-step fix guidance + re-scan after fixes.</p><a class="btn ghost" href="order.html">Order Fix Pack</a></div>
+<div class="card"><h3>Team Pilot</h3><div class="price">$29<span style="font-size:16px">/committer/mo</span></div><p>Ongoing PR gating for teams. 5-seat minimum, 14-day no-card pilot on one repo.</p><a class="btn ghost" href="order.html">Start team pilot</a></div>
+</section>
+<section id="try" class="card" style="text-align:center"><h2>Try it now</h2><p>Enter your name and email to unlock the free scanner download. We will email your full-version link.</p><form id="gateForm"><input id="gateName" required placeholder="Your name" autocomplete="name" style="padding:12px;border-radius:10px;margin:6px"><input id="gateEmail" required type="email" placeholder="Your email" autocomplete="email" style="padding:12px;border-radius:10px;margin:6px"><label style="display:block;margin:10px"><input id="gateConsent" required type="checkbox"> I agree to be contacted about my enquiry.</label><button class="btn" type="submit">Unlock Free Scanner</button></form><p id="gateMsg" role="status"></p><div id="gateUnlock" hidden><a class="btn" href="scanner.py" download>Download scanner.py</a><a class="btn ghost" href="https://ballwool.com/products/571205?1p=1PAFB0C9">Get Full Version $29</a></div></section><script>document.getElementById("gateForm").addEventListener("submit",async e=>{e.preventDefault();const msg=document.getElementById("gateMsg");msg.textContent="Sending...";try{const r=await fetch("https://n8n.umirai.ai/webhook/ai10x-tools-lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("gateName").value.trim(),email:document.getElementById("gateEmail").value.trim(),tool:"mergeguard",source:"mergeguard-demo",consent:true})});if(!r.ok)throw new Error(r.status);document.getElementById("gateUnlock").hidden=false;msg.textContent="Hi! Scanner unlocked. Check your email for the full-version link.";}catch(err){msg.textContent="Could not send. Please try again.";}});</script>
+<footer>MergeGuard AI — MVP. Results are guidance, not a security guarantee. Review findings manually.<br>
+<a href="index.html">Home</a> · <a href="guide.html">Free guide</a> · <a href="supply.html">Supply-chain</a> · <a href="faq.html">FAQ</a> · <a href="order.html">Pricing / Order</a> · <a href="account.html">Account</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a><br>
+Contact: <a href="mailto:ai10xbusiness@gmail.com">ai10xbusiness@gmail.com</a></footer>
+</div>
+
+
+
+
+<!-- mergeguard-lead-form -->
+<section id="lead" style="max-width:640px;margin:48px auto;padding:28px;border:1px solid #d0d7de;border-radius:16px;font-family:system-ui,sans-serif">
+<h2>Get your free AI-code security scan</h2>
+<p>Leave your work email and we will reply with next steps. No spam.</p>
+<form id="mergeguard-lead-form">
+<label>Name<br><input name="name" required autocomplete="name" style="width:100%;padding:10px;margin:6px 0 14px"></label>
+<label>Work email<br><input name="email" type="email" required autocomplete="email" style="width:100%;padding:10px;margin:6px 0 14px"></label>
+<label>Company / repo (optional)<br><input name="company" autocomplete="organization" style="width:100%;padding:10px;margin:6px 0 14px"></label>
+<label>What do you want scanned?<br><textarea name="message" rows="3" style="width:100%;padding:10px;margin:6px 0 14px"></textarea></label>
+<input name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+<button type="submit" style="padding:12px 22px;border:0;border-radius:10px;background:#111;color:#fff;cursor:pointer">Request free scan</button>
+<p id="mergeguard-lead-status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<script>
+document.getElementById('mergeguard-lead-form').addEventListener('submit',async function(e){e.preventDefault();var f=e.target,s=document.getElementById('mergeguard-lead-status');if(f.website.value)return;var d={name:f.name.value.trim(),email:f.email.value.trim(),company:f.company.value.trim(),message:f.message.value.trim(),source:'mergeguard-website',notify:'ai10xbusiness@gmail.com',page:location.href,submitted_at:new Date().toISOString()};s.textContent='Sending...';try{var r=await fetch('https://n8n.umirai.ai/webhook/mergeguard-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw new Error(r.status);s.textContent='Thanks - your request was received. We will reply by email.';f.reset();}catch(err){s.textContent='Could not send just now. Please email ai10xbusiness@gmail.com directly.';}});
+</script>
+<!-- /mergeguard-lead-form -->
+</body></html>
