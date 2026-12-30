@@ -79,7 +79,7 @@ if 'Same MergeGuard AI tool, choose duration' not in html:
     html = html[:try_m.start()] + note + html[try_m.start():]
 html = re.sub(r'<a\b[^>]*href=["\'][^"\']*order\.html[^"\']*["\'][^>]*>.*?</a>',
               '<a href="' + GUMROAD + '">Subscribe from $5 on Gumroad</a>', html, flags=re.S | re.I)
-html = html.replace('Subscribe $5/month on Gumroad', 'Subscribe from $5 on Gumroad')
+html = html.replace('CLI scanner, GitHub Action, 12 rules, JSON report.', 'Full MergeGuard AI tool access for 1 month.').replace('Human-reviewed report, prioritized fixes, Health Score, 48-hour delivery.', 'Full MergeGuard AI tool access for 3 months.').replace('Audit + step-by-step fix guidance + re-scan after fixes.', 'Full MergeGuard AI tool access for 6 months.').replace('Ongoing PR gating for teams. 5-seat minimum, 14-day no-card pilot on one repo.', 'Full MergeGuard AI tool access for 12 months.') html = html.replace('Subscribe $5/month on Gumroad', 'Subscribe from $5 on Gumroad')
 html = html.replace('Subscribe $5/month','Subscribe 1 month $5').replace('Subscribe $12/month','Subscribe 3 months $12').replace('Subscribe $21/month','Subscribe 6 months $21').replace('Subscribe $36/month','Subscribe 12 months $36').replace('$5/month','$5').replace('$12/month','$12').replace('$21/month','$21').replace('$36/month','$36'); html = html.replace('$49','$5').replace('$99', '$36').replace('Order audit', 'Subscribe')
 html = html.replace('$49','$5').replace('$99','$12'); html_path.write_text(html)
 final = html_path.read_text()
