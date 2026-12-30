@@ -164,3 +164,34 @@ Support: ai10xbusiness@gmail.com
 ## Get Full Version
 
 [![Get Full Version](https://img.shields.io/badge/Get%20Full%20Version-Ballwool-brightgreen?style=for-the-badge)](https://ballwool.com/products/571205?1p=1PAFB0C9)
+
+
+## PR diff scan (only what the PR adds)
+
+`scanner.py` can scan **only the added lines** of a pull-request diff.
+Removed and context lines are ignored, so deleting a secret never fails
+the build and pre-existing issues in untouched lines do not block the PR:
+
+```bash
+python3 scanner.py --diff origin/main...HEAD   # PR gate (fetch base first)
+python3 scanner.py --staged                    # staged changes
+python3 scanner.py --diff                      # working tree vs HEAD
+python3 scanner.py --diff-file patch.diff      # saved unified diff ('-' = stdin)
+python3 scanner.py --diff origin/main...HEAD --json
+```
+
+Findings carry the new-file line number. Exit `1` on critical/high added
+lines, `0` clean, `2` on git/usage error (never a false-clean). Untracked
+files are not in a git diff — `git add` them or scan the folder.
+Pattern check only: a clean diff is not a guarantee; review manually and
+rotate any exposed secret immediately.
+
+GitHub Actions PR gate:
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0
+- name: MergeGuard diff scan
+  run: python3 scanner.py --diff origin/${{ github.base_ref }}...HEAD
+```
