@@ -45,17 +45,16 @@ if len(parts) == 2:
         tail = tail[:first.end()] + anchor.sub('', tail[first.end():])
     html = head + 'id="gateUnlock"' + tail
 for old in ['Download free scanner and run it locally on a file or folder. No upload, no signup.',
-            'Download the free scanner and run it locally on a file or folder. No upload, no signup.']:
-    html = html.replace(old, 'Enter your work email to unlock the free scanner download. Run it locally. No code upload.')
+            'Download the free scanner and run it locally on a file or folder. No upload, no signup.',
+            'Download the free scanner, run it on any repo, see your score.']:
+    html = html.replace(old, 'Enter your work email above to unlock the free scanner download. Run it locally. No code upload.')
 try_m = re.search(r'<section\b[^>]*id=["\']try["\'][^>]*>', html, re.I)
 if not try_m:
     sys.exit('#try section not found')
 html = html[:try_m.end()] + form + html[try_m.end():]
-# remove any appended duplicate pricing section from earlier builds
 pat = re.compile(r'<section\b[^>]*id=["\']pricing["\'][^>]*>.*?(?=<section\b[^>]*id=["\']try["\']|<footer\b|</body>)', re.S | re.I)
 html, removed = pat.subn('', html)
 print('removed appended pricing sections:', removed)
-# transform the four existing pricing cards into subscription tiers
 if 'Private Audit' in html:
     html = html.replace('Free Scanner', 'Starter').replace('Private Audit', 'Pro')
     html = html.replace('Fix Pack', 'Team').replace('Team Pilot', 'Business')
@@ -64,7 +63,11 @@ if 'Private Audit' in html:
     html = html.replace(BALLWOOL, GUMROAD).replace('Get full version', 'Subscribe on Gumroad')
     html = re.sub(r'<a\b[^>]*href=["\']#try["\'][^>]*>\s*Run free scan\s*</a>',
                   '<a href="' + GUMROAD + '">Subscribe on Gumroad</a>', html, flags=re.I)
-note = ('<p id="pricing" style="text-align:center;margin:24px auto">Subscription plans via Gumroad: '
+# fix-up for partially transformed cards from earlier builds
+html = html.replace('>Free<', '>Starter<').replace('/committer/mo', '')
+html = re.sub(r'(>Pro<.{0,300}?)\$5/month', r'\g<1>$12/month', html, count=1, flags=re.S)
+html = re.sub(r'(>Team<.{0,300}?)\$36/month', r'\g<1>$21/month', html, count=1, flags=re.S)
+note = ('<p style="text-align:center;margin:24px auto">Subscription plans via Gumroad: '
         '<a href="' + GUMROAD + '">Starter $5/month, Pro $12/month, Team $21/month, Business $36/month</a>. '
         'Prefer one-time? <a href="' + BALLWOOL + '">Ballwool $29 one-time</a>.</p>')
 if 'Ballwool $29 one-time' not in html:
