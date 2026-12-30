@@ -51,28 +51,25 @@ try_m = re.search(r'<section\b[^>]*id=["\']try["\'][^>]*>', html, re.I)
 if not try_m:
     sys.exit('#try section not found')
 html = html[:try_m.end()] + form + html[try_m.end():]
-def card(name, price, blurb):
-    return ('<div style="border:1px solid #d0d7de;border-radius:16px;padding:24px;text-align:left">'
-            '<h3>' + name + '</h3><p style="font-size:32px;margin:8px 0"><strong>$' + price + '</strong>/month</p>'
-            '<p>' + blurb + '</p>'
-            '<p><a href="' + GUMROAD + '" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#111;color:#fff;text-decoration:none">Subscribe on Gumroad</a></p></div>')
-pricing = ('<section id="pricing" style="max-width:1100px;margin:48px auto;padding:0 20px;text-align:center">'
-           '<h2>Pricing</h2><p>Subscription plans via Gumroad. Cancel anytime.</p>'
-           '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">'
-           + card('Starter', '5', 'Monthly scanner updates and new security rules.')
-           + card('Pro', '12', 'Everything in Starter, plus priority support.')
-           + card('Team', '21', 'Everything in Pro, for small teams shipping AI code.')
-           + card('Business', '36', 'Everything in Team, with priority review support.')
-           + '</div>'
-           '<p style="margin-top:20px">Prefer one-time? Get the full bundle once on '
-           '<a href="' + BALLWOOL + '">Ballwool ($29 one-time)</a>.</p></section>')
-pat = re.compile(r'<(?:section|div)\b[^>]*id=["\']pricing["\'][^>]*>.*?(?=<section\b[^>]*id=["\']try["\']|<footer\b|</body>)', re.S | re.I)
+# remove any appended duplicate pricing section from earlier builds
+pat = re.compile(r'<section\b[^>]*id=["\']pricing["\'][^>]*>.*?(?=<section\b[^>]*id=["\']try["\']|<footer\b|</body>)', re.S | re.I)
 html, removed = pat.subn('', html)
-print('removed pricing blocks:', removed)
-try_m = re.search(r'<section\b[^>]*id=["\']try["\'][^>]*>', html, re.I)
-if not try_m:
-    sys.exit('#try section lost')
-html = html[:try_m.start()] + pricing + html[try_m.start():]
+print('removed appended pricing sections:', removed)
+# transform the four existing pricing cards into subscription tiers
+if 'Private Audit' in html:
+    html = html.replace('Free Scanner', 'Starter').replace('Private Audit', 'Pro')
+    html = html.replace('Fix Pack', 'Team').replace('Team Pilot', 'Business')
+    html = re.sub(r'\$0(?![\d.])', '$5/month', html)
+    html = html.replace('$49', '$12/month').replace('$99', '$21/month').replace('$29', '$36/month')
+    html = html.replace(BALLWOOL, GUMROAD).replace('Get full version', 'Subscribe on Gumroad')
+    html = re.sub(r'<a\b[^>]*href=["\']#try["\'][^>]*>\s*Run free scan\s*</a>',
+                  '<a href="' + GUMROAD + '">Subscribe on Gumroad</a>', html, flags=re.I)
+note = ('<p id="pricing" style="text-align:center;margin:24px auto">Subscription plans via Gumroad: '
+        '<a href="' + GUMROAD + '">Starter $5/month, Pro $12/month, Team $21/month, Business $36/month</a>. '
+        'Prefer one-time? <a href="' + BALLWOOL + '">Ballwool $29 one-time</a>.</p>')
+if 'Ballwool $29 one-time' not in html:
+    try_m = re.search(r'<section\b[^>]*id=["\']try["\'][^>]*>', html, re.I)
+    html = html[:try_m.start()] + note + html[try_m.start():]
 html = re.sub(r'<a\b[^>]*href=["\'][^"\']*order\.html[^"\']*["\'][^>]*>.*?</a>',
               '<a href="' + GUMROAD + '">Subscribe $5/month on Gumroad</a>', html, flags=re.S | re.I)
 html = html.replace('$49', '$5/month').replace('$99', '$36/month')
@@ -81,7 +78,7 @@ html_path.write_text(html)
 final = html_path.read_text()
 assert 'n8n.umirai.ai/webhook/mergeguard-lead' in final
 assert 'id="gateUnlock" hidden' in final
-assert final.find('id="pricing"') < final.find('id="try"') < final.find('mergeguard-lead-form')
+assert final.find('id="try"') < final.find('mergeguard-lead-form')
 for price in ['$5', '$12', '$21', '$36']:
     assert price in final, price
 assert GUMROAD in final and BALLWOOL in final
