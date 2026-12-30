@@ -1,4 +1,4 @@
-"""Rebuild mergeguard-ai.zip: gated demo in #try + subscription pricing. Idempotent."""
+"""Rebuild mergeguard-ai.zip: gated demo in #try + duration pricing. Idempotent."""
 import pathlib, re, shutil, sys, zipfile
 root = pathlib.Path('.')
 src = root / 'mergeguard-ai.zip'
@@ -9,14 +9,10 @@ pkg.mkdir()
 with zipfile.ZipFile(src) as z:
     names = z.namelist()
     z.extractall(pkg)
-print('zip contents:')
-for n in names:
-    print(' ', n)
 indexes = sorted(pkg.rglob('index.html'), key=lambda p: len(p.parts))
 if not indexes:
     sys.exit('index.html not found in zip')
 site = indexes[0].parent
-print('site dir:', site)
 FILES = ['scanner.py', 'scan.py', 'test_examples.py', 'agent_guard.py', 'compliance_audit.py', 'README.md', 'lead-form.html']
 for f in FILES:
     shutil.copy(root / f, site / f)
@@ -55,39 +51,46 @@ html = html[:try_m.end()] + form + html[try_m.end():]
 pat = re.compile(r'<section\b[^>]*id=["\']pricing["\'][^>]*>.*?(?=<section\b[^>]*id=["\']try["\']|<footer\b|</body>)', re.S | re.I)
 html, removed = pat.subn('', html)
 print('removed appended pricing sections:', removed)
-if 'Private Audit' in html:
-    html = html.replace('Free Scanner', 'Starter').replace('Private Audit', 'Pro')
-    html = html.replace('Fix Pack', 'Team').replace('Team Pilot', 'Business')
-    html = re.sub(r'\$0(?![\d.])', '$5/month', html)
-    html = html.replace('$49', '$12/month').replace('$99', '$21/month').replace('$29', '$36/month')
-    html = html.replace(BALLWOOL, GUMROAD).replace('Get full version', 'Subscribe on Gumroad')
-    html = re.sub(r'<a\b[^>]*href=["\']#try["\'][^>]*>\s*Run free scan\s*</a>',
-                  '<a href="' + GUMROAD + '">Subscribe on Gumroad</a>', html, flags=re.I)
-# fix-up for partially transformed cards from earlier builds
-html = html.replace('>Free<', '>Starter<').replace('/committer/mo', '')
-html = re.sub(r'(>Pro<.{0,300}?)\$5/month', r'\g<1>$12/month', html, count=1, flags=re.S)
-html = re.sub(r'(>Team<.{0,300}?)\$36/month', r'\g<1>$21/month', html, count=1, flags=re.S)
-note = ('<p style="text-align:center;margin:24px auto">Subscription plans via Gumroad: '
-        '<a href="' + GUMROAD + '">Starter $5/month, Pro $12/month, Team $21/month, Business $36/month</a>. '
+for old, new in [('Free Scanner', '1 Month'), ('Private Audit', '3 Months'), ('Fix Pack', '6 Months'),
+                 ('Team Pilot', '12 Months'), ('Starter', '1 Month'), ('>Free<', '>1 Month<'),
+                 ('>Pro<', '>3 Months<'), ('>Team<', '>6 Months<'), ('>Business<', '>12 Months<')]:
+    html = html.replace(old, new)
+html = re.sub(r'(>1 Month<.{0,300}?)\$\d+(?:/month)?', r'\g<1>$5', html, count=1, flags=re.S)
+html = re.sub(r'(>3 Months<.{0,300}?)\$\d+(?:/month)?', r'\g<1>$12', html, count=1, flags=re.S)
+html = re.sub(r'(>6 Months<.{0,300}?)\$\d+(?:/month)?', r'\g<1>$21', html, count=1, flags=re.S)
+html = re.sub(r'(>12 Months<.{0,300}?)\$\d+(?:/month)?(?:/committer/mo)?', r'\g<1>$36', html, count=1, flags=re.S)
+html = html.replace('/committer/mo', '')
+for old, new in [
+    ('Scanner + 20 checks', 'Full MergeGuard AI tool access for 1 month.'),
+    ('Private report + fix guidance', 'Full MergeGuard AI tool access for 3 months.'),
+    ('Scanner + all modules + priority', 'Full MergeGuard AI tool access for 6 months.'),
+    ('Full tool for your team', 'Full MergeGuard AI tool access for 12 months.')]:
+    html = html.replace(old, new)
+html = html.replace(BALLWOOL, GUMROAD)
+html = re.sub(r'<a\b[^>]*href=["\']#try["\'][^>]*>\s*Run free scan\s*</a>',
+              '<a href="' + GUMROAD + '">Subscribe on Gumroad</a>', html, flags=re.I)
+html = html.replace('Get full version', 'Subscribe on Gumroad')
+note = ('<p style="text-align:center;margin:24px auto">Same MergeGuard AI tool, choose duration on Gumroad: '
+        '<a href="' + GUMROAD + '">1 month $5, 3 months $12, 6 months $21, 12 months $36</a>. '
         'Prefer one-time? <a href="' + BALLWOOL + '">Ballwool $29 one-time</a>.</p>')
-if 'Ballwool $29 one-time' not in html:
+html = re.sub(r'<p style="text-align:center;margin:24px auto">Subscription plans via Gumroad:.*?</p>', note, html, flags=re.S)
+if 'Same MergeGuard AI tool, choose duration' not in html:
     try_m = re.search(r'<section\b[^>]*id=["\']try["\'][^>]*>', html, re.I)
     html = html[:try_m.start()] + note + html[try_m.start():]
 html = re.sub(r'<a\b[^>]*href=["\'][^"\']*order\.html[^"\']*["\'][^>]*>.*?</a>',
-              '<a href="' + GUMROAD + '">Subscribe $5/month on Gumroad</a>', html, flags=re.S | re.I)
-html = html.replace('$49', '$5/month').replace('$99', '$36/month')
-html = html.replace('Order audit', 'Subscribe')
+              '<a href="' + GUMROAD + '">Subscribe from $5 on Gumroad</a>', html, flags=re.S | re.I)
+html = html.replace('Subscribe $5/month on Gumroad', 'Subscribe from $5 on Gumroad')
+html = html.replace('$49', '$5').replace('$99', '$36').replace('Order audit', 'Subscribe')
 html_path.write_text(html)
 final = html_path.read_text()
 assert 'n8n.umirai.ai/webhook/mergeguard-lead' in final
 assert 'id="gateUnlock" hidden' in final
 assert final.find('id="try"') < final.find('mergeguard-lead-form')
-for price in ['$5', '$12', '$21', '$36']:
-    assert price in final, price
-assert GUMROAD in final and BALLWOOL in final
-assert '$49' not in final and '$99' not in final
-for old in ['Private Audit', 'Fix Pack', 'Team Pilot']:
+for s in ['1 Month', '3 Months', '6 Months', '12 Months', '$5', '$12', '$21', '$36', 'Same MergeGuard AI tool']:
+    assert s in final, s
+for old in ['>Starter<', '>Pro<', '>Team<', '>Business<', 'Private Audit', 'Fix Pack', 'Team Pilot', '$49', '$99']:
     assert old not in final, old
+assert GUMROAD in final and BALLWOOL in final
 for f in ['scanner.py', 'scan.py', 'test_examples.py', 'agent_guard.py', 'compliance_audit.py']:
     compile((site / f).read_text(), f, 'exec')
 out = root / 'mergeguard-ai.zip'
