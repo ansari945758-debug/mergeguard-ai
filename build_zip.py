@@ -67,13 +67,12 @@ pricing = ('<section id="pricing" style="max-width:1100px;margin:48px auto;paddi
            '<p style="margin-top:20px">Prefer one-time? Get the full bundle once on '
            '<a href="' + BALLWOOL + '">Ballwool ($29 one-time)</a>.</p></section>')
 pat = re.compile(r'<(?:section|div)\b[^>]*id=["\']pricing["\'][^>]*>.*?(?=<section\b[^>]*id=["\']try["\']|<footer\b|</body>)', re.S | re.I)
-html, n = pat.subn(lambda _: pricing, html, count=1)
-if n == 0:
-    i = html.lower().rfind('</body>')
-    html = html[:i] + pricing + html[i:] if i != -1 else html + pricing
-else:
-    for dup in reversed(list(pat.finditer(html))[1:]):
-        html = html[:dup.start()] + html[dup.end():]
+html, removed = pat.subn('', html)
+print('removed pricing blocks:', removed)
+try_m = re.search(r'<section\b[^>]*id=["\']try["\'][^>]*>', html, re.I)
+if not try_m:
+    sys.exit('#try section lost')
+html = html[:try_m.start()] + pricing + html[try_m.start():]
 html = re.sub(r'<a\b[^>]*href=["\'][^"\']*order\.html[^"\']*["\'][^>]*>.*?</a>',
               '<a href="' + GUMROAD + '">Subscribe $5/month on Gumroad</a>', html, flags=re.S | re.I)
 html = html.replace('$49', '$5/month').replace('$99', '$36/month')
