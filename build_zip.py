@@ -72,7 +72,8 @@ if n == 0:
     i = html.lower().rfind('</body>')
     html = html[:i] + pricing + html[i:] if i != -1 else html + pricing
 else:
-    html = pat.sub('', html)
+    for dup in reversed(list(pat.finditer(html))[1:]):
+        html = html[:dup.start()] + html[dup.end():]
 html = re.sub(r'<a\b[^>]*href=["\'][^"\']*order\.html[^"\']*["\'][^>]*>.*?</a>',
               '<a href="' + GUMROAD + '">Subscribe $5/month on Gumroad</a>', html, flags=re.S | re.I)
 html = html.replace('$49', '$5/month').replace('$99', '$36/month')
